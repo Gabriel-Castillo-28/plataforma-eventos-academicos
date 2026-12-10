@@ -58,7 +58,9 @@
       "nombreCompleto": "Ana Sofía Quispe",
       "codigoOCorreo": "20231045@u.edu",
       "eventoId": "evt-1",
-      "eventoIds": ["evt-1"],
+      "eventoIds": [
+        "evt-1"
+      ],
       "asistio": true,
       "activo": true,
       "motivoInactivo": "",
@@ -69,7 +71,9 @@
       "nombreCompleto": "Mateo Alejandro Flores",
       "codigoOCorreo": "20231088@u.edu",
       "eventoId": "evt-1",
-      "eventoIds": ["evt-1"],
+      "eventoIds": [
+        "evt-1"
+      ],
       "asistio": false,
       "activo": true,
       "motivoInactivo": "",
@@ -80,11 +84,14 @@
       "nombreCompleto": "Valeria Lucía Mamani",
       "codigoOCorreo": "20231112@u.edu",
       "eventoId": "evt-2",
-      "eventoIds": ["evt-2"],
+      "eventoIds": [
+        "evt-2"
+      ],
       "asistio": true,
       "activo": true,
       "motivoInactivo": "",
       "ultimaInscripcionAt": 1733760200000
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
