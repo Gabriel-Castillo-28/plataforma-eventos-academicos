@@ -37,9 +37,8 @@ import ModalCrearParticipante from "./components/participantes/ModalCrearPartici
 import ModalEditarParticipante from "./components/participantes/ModalEditarParticipante";
 import ModalEstadoParticipante from "./components/participantes/ModalEstadoParticipante";
 import InscripcionBusquedaView from "./components/inscripcion/InscripcionBusquedaView";
-import SeleccionCursosView, {
-  obtenerEventoIdsParticipante,
-} from "./components/inscripcion/SeleccionCursosView";
+import SeleccionCursosView from "./components/inscripcion/SeleccionCursosView";
+import { obtenerEventoIdsParticipante } from "./components/inscripcion/participanteUtils";
 import EventosPage from "./pages/EventosPage";
 
 function getIniciales(nombre = "") {

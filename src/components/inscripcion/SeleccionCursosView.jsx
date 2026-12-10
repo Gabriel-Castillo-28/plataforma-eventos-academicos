@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Check, Home, Save, Search } from "lucide-react";
+import { obtenerEventoIdsParticipante } from "./participanteUtils";
 
 const TIPOS_FILTRO = [
   { key: "Todos", label: "Todos" },
@@ -7,14 +8,6 @@ const TIPOS_FILTRO = [
   { key: "Conferencia", label: "Conferencias" },
   { key: "Seminario", label: "Seminarios" },
 ];
-
-export function obtenerEventoIdsParticipante(participante) {
-  if (!participante) return [];
-  if (Array.isArray(participante.eventoIds)) {
-    return participante.eventoIds;
-  }
-  return participante.eventoId ? [participante.eventoId] : [];
-}
 
 export default function SeleccionCursosView({
   participante,
@@ -27,17 +20,22 @@ export default function SeleccionCursosView({
   const [tipoFiltro, setTipoFiltro] = useState("Todos");
   const [seleccionadosIds, setSeleccionadosIds] = useState([]);
   const [mensajeEstado, setMensajeEstado] = useState("");
+  const [participanteIdPrevio, setParticipanteIdPrevio] = useState(
+    participante?.id ?? null
+  );
+
+  const participanteIdActual = participante?.id ?? null;
+  if (participanteIdActual !== participanteIdPrevio) {
+    setParticipanteIdPrevio(participanteIdActual);
+    setTipoFiltro("Todos");
+    setSeleccionadosIds([]);
+    setMensajeEstado("");
+  }
 
   const idsYaInscritos = useMemo(
     () => obtenerEventoIdsParticipante(participante),
     [participante]
   );
-
-  useEffect(() => {
-    setTipoFiltro("Todos");
-    setSeleccionadosIds([]);
-    setMensajeEstado("");
-  }, [participante?.id]);
 
   const inscritosPorEvento = useMemo(() => {
     const mapa = {};

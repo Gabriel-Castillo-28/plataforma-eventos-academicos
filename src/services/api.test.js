@@ -1,4 +1,5 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { describe, it, expect, vi, beforeEach } from "vitest";
+import axios from "axios";
 import {
   normalizarParticipante,
   obtenerEventos,
@@ -6,6 +7,26 @@ import {
   eliminarEventoApi,
   obtenerParticipantes,
 } from "./api";
+
+vi.mock("axios", () => {
+  const clienteMock = {
+    get: vi.fn(),
+    post: vi.fn(),
+    patch: vi.fn(),
+    delete: vi.fn(),
+  };
+  return {
+    default: {
+      create: vi.fn(() => clienteMock),
+    },
+    __clienteMock: clienteMock,
+  };
+});
+
+const getClienteMock = async () => {
+  const mod = await import("axios");
+  return mod.__clienteMock;
+};
 
 describe("normalizarParticipante", () => {
   it("normaliza eventoId antiguo a eventoIds y aplica valores por defecto", () => {
@@ -44,45 +65,30 @@ describe("normalizarParticipante", () => {
   });
 });
 
-describe("servicios API de eventos y participantes", () => {
-  const fetchMock = vi.fn();
-
-  beforeEach(() => {
-    vi.stubGlobal("fetch", fetchMock);
-    fetchMock.mockReset();
-  });
-
-  afterEach(() => {
-    vi.unstubAllGlobals();
+describe("servicios API de eventos y participantes con Axios", () => {
+  beforeEach(async () => {
+    const cliente = await getClienteMock();
+    cliente.get.mockReset();
+    cliente.post.mockReset();
+    cliente.patch.mockReset();
+    cliente.delete.mockReset();
+    expect(axios.create).toBeDefined();
   });
 
   it("obtenerEventos realiza GET a /eventos y devuelve el listado", async () => {
+    const cliente = await getClienteMock();
     const eventosMock = [{ id: "evt-1", titulo: "Taller React" }];
-    fetchMock.mockResolvedValueOnce({
-      ok: true,
-      status: 200,
-      json: async () => eventosMock,
-    });
+    cliente.get.mockResolvedValueOnce({ data: eventosMock });
 
     const data = await obtenerEventos();
-    expect(fetchMock).toHaveBeenCalledWith(
-      "http://localhost:3001/eventos",
-      expect.objectContaining({
-        headers: expect.objectContaining({
-          "Content-Type": "application/json",
-        }),
-      })
-    );
+    expect(cliente.get).toHaveBeenCalledWith("/eventos");
     expect(data).toEqual(eventosMock);
   });
 
   it("crearEventoApi envía POST con activo boleano", async () => {
+    const cliente = await getClienteMock();
     const creadoMock = { id: "evt-2", titulo: "Seminario IA", activo: true };
-    fetchMock.mockResolvedValueOnce({
-      ok: true,
-      status: 201,
-      json: async () => creadoMock,
-    });
+    cliente.post.mockResolvedValueOnce({ data: creadoMock });
 
     const res = await crearEventoApi({
       id: "evt-2",
@@ -90,32 +96,26 @@ describe("servicios API de eventos y participantes", () => {
       activo: undefined,
     });
 
-    expect(fetchMock).toHaveBeenCalledWith(
-      "http://localhost:3001/eventos",
-      expect.objectContaining({
-        method: "POST",
-        body: JSON.stringify({
-          id: "evt-2",
-          titulo: "Seminario IA",
-          activo: true,
-        }),
-      })
-    );
+    expect(cliente.post).toHaveBeenCalledWith("/eventos", {
+      id: "evt-2",
+      titulo: "Seminario IA",
+      activo: true,
+    });
     expect(res).toEqual(creadoMock);
   });
 
   it("eliminarEventoApi envía DELETE y retorna true cuando responde ok", async () => {
-    fetchMock.mockResolvedValueOnce({ ok: true, status: 200 });
+    const cliente = await getClienteMock();
+    cliente.delete.mockResolvedValueOnce({ data: {} });
 
     const eliminado = await eliminarEventoApi("evt-9");
-    expect(fetchMock).toHaveBeenCalledWith("http://localhost:3001/eventos/evt-9", {
-      method: "DELETE",
-    });
+    expect(cliente.delete).toHaveBeenCalledWith("/eventos/evt-9");
     expect(eliminado).toBe(true);
   });
 
-  it("eliminarEventoApi lanza error si la respuesta no es ok", async () => {
-    fetchMock.mockResolvedValueOnce({ ok: false, status: 404 });
+  it("eliminarEventoApi lanza error si la petición falla", async () => {
+    const cliente = await getClienteMock();
+    cliente.delete.mockRejectedValueOnce(new Error("Network Error"));
 
     await expect(eliminarEventoApi("evt-inexistente")).rejects.toThrow(
       "No se pudo eliminar el evento en json-bd."
@@ -123,10 +123,9 @@ describe("servicios API de eventos y participantes", () => {
   });
 
   it("obtenerParticipantes normaliza cada registro recibido", async () => {
-    fetchMock.mockResolvedValueOnce({
-      ok: true,
-      status: 200,
-      json: async () => [
+    const cliente = await getClienteMock();
+    cliente.get.mockResolvedValueOnce({
+      data: [
         {
           id: "p-10",
           nombreCompleto: "María Rojas",

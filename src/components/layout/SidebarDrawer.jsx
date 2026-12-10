@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   X,
   Plus,
@@ -24,15 +24,15 @@ export default function SidebarDrawer({
 }) {
   const [crearDesplegado, setCrearDesplegado] = useState(false);
 
-  useEffect(() => {
-    if (!isOpen) {
-      setCrearDesplegado(false);
-    }
-  }, [isOpen]);
-
   if (!isOpen) return null;
 
+  const cerrarMenu = () => {
+    setCrearDesplegado(false);
+    onClose?.();
+  };
+
   const ejecutarYcerrar = (accion) => {
+    setCrearDesplegado(false);
     onClose?.();
     accion?.();
   };
@@ -43,7 +43,7 @@ export default function SidebarDrawer({
     <div className="fixed inset-0 z-50 flex">
       {/* Fondo oscuro */}
       <div
-        onClick={onClose}
+        onClick={cerrarMenu}
         className="fixed inset-0 bg-ink-navy/50 backdrop-blur-xs"
       />
 
@@ -68,7 +68,7 @@ export default function SidebarDrawer({
 
             <button
               type="button"
-              onClick={onClose}
+              onClick={cerrarMenu}
               aria-label="Cerrar menú"
               className="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition cursor-pointer shrink-0"
             >

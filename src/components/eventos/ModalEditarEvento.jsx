@@ -1,15 +1,10 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { X } from "lucide-react";
 
 const TIPOS_EVENTO = ["Taller", "Conferencia", "Seminario"];
 
-export default function ModalEditarEvento({
-  evento,
-  totalInscritos = 0,
-  onCerrar,
-  onGuardar,
-}) {
-  const [form, setForm] = useState(() => ({
+function construirFormEvento(evento) {
+  return {
     titulo: evento.titulo || "",
     tituloCorto: evento.tituloCorto || "",
     tipo: evento.tipo || "Taller",
@@ -25,30 +20,24 @@ export default function ModalEditarEvento({
     cupoMaximo: evento.cupoMaximo ?? 30,
     descripcion: evento.descripcion || "",
     activo: evento.activo !== false,
-  }));
+  };
+}
 
+export default function ModalEditarEvento({
+  evento,
+  totalInscritos = 0,
+  onCerrar,
+  onGuardar,
+}) {
+  const [form, setForm] = useState(() => construirFormEvento(evento));
   const [error, setError] = useState("");
+  const [eventoIdAnterior, setEventoIdAnterior] = useState(evento.id);
 
-  useEffect(() => {
-    setForm({
-      titulo: evento.titulo || "",
-      tituloCorto: evento.tituloCorto || "",
-      tipo: evento.tipo || "Taller",
-      fecha: evento.fecha || "",
-      horaInicio: evento.horaInicio || "",
-      horaFin: evento.horaFin || "",
-      lugar: evento.lugar || "",
-      lugarCorto: evento.lugarCorto || "",
-      ponente: evento.ponente || "",
-      especialidadPonente: evento.especialidadPonente || "",
-      avatarPonente: evento.avatarPonente || "",
-      imagenEvento: evento.imagenEvento || "",
-      cupoMaximo: evento.cupoMaximo ?? 30,
-      descripcion: evento.descripcion || "",
-      activo: evento.activo !== false,
-    });
+  if (evento.id !== eventoIdAnterior) {
+    setEventoIdAnterior(evento.id);
+    setForm(construirFormEvento(evento));
     setError("");
-  }, [evento]);
+  }
 
   const handleChange = (campo) => (e) => {
     const valor =

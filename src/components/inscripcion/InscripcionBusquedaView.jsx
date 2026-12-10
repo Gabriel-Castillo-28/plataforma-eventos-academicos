@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Home, Search, ShieldAlert, UserCheck } from "lucide-react";
-import { obtenerEventoIdsParticipante } from "./SeleccionCursosView";
+import { obtenerEventoIdsParticipante } from "./participanteUtils";
 
 function getIniciales(nombre = "") {
   return nombre

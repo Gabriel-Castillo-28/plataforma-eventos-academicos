@@ -1,25 +1,14 @@
+import axios from "axios";
+
 const API_BASE_URL =
   import.meta.env.VITE_API_URL || "http://localhost:3001";
 
-async function request(endpoint, options = {}) {
-  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
-    headers: {
-      "Content-Type": "application/json",
-      ...(options.headers || {}),
-    },
-    ...options,
-  });
-
-  if (!response.ok) {
-    const detalle = await response.text().catch(() => "");
-    throw new Error(
-      `Error HTTP ${response.status} en ${endpoint}${detalle ? `: ${detalle}` : ""}`
-    );
-  }
-
-  if (response.status === 204) return null;
-  return response.json();
-}
+const clienteApi = axios.create({
+  baseURL: API_BASE_URL,
+  headers: {
+    "Content-Type": "application/json",
+  },
+});
 
 export function normalizarParticipante(p) {
   const eventoIds = Array.isArray(p.eventoIds)
@@ -41,29 +30,35 @@ export function normalizarParticipante(p) {
 
 // --- EVENTOS ---
 export async function obtenerEventos() {
-  return request("/eventos");
+  const { data } = await clienteApi.get("/eventos");
+  return data;
 }
 
 export async function crearEventoApi(nuevoEvento) {
-  return request("/eventos", {
-    method: "POST",
-    body: JSON.stringify({
-      ...nuevoEvento,
-      activo: nuevoEvento.activo !== false,
-    }),
+  const { data } = await clienteApi.post("/eventos", {
+    ...nuevoEvento,
+    activo: nuevoEvento.activo !== false,
   });
+  return data;
 }
 
 export async function actualizarEventoApi(eventoId, cambios) {
-  return request(`/eventos/${eventoId}`, {
-    method: "PATCH",
-    body: JSON.stringify(cambios),
-  });
+  const { data } = await clienteApi.patch(`/eventos/${eventoId}`, cambios);
+  return data;
+}
+
+export async function eliminarEventoApi(eventoId) {
+  try {
+    await clienteApi.delete(`/eventos/${eventoId}`);
+    return true;
+  } catch {
+    throw new Error("No se pudo eliminar el evento en json-bd.");
+  }
 }
 
 // --- PARTICIPANTES ---
 export async function obtenerParticipantes() {
-  const data = await request("/participantes");
+  const { data } = await clienteApi.get("/participantes");
   return Array.isArray(data) ? data.map(normalizarParticipante) : [];
 }
 
@@ -78,34 +73,19 @@ export async function crearParticipanteApi(nuevoParticipante) {
     ultimaInscripcionAt: 0,
   });
 
-  const creado = await request("/participantes", {
-    method: "POST",
-    body: JSON.stringify(payload),
-  });
-
-  return normalizarParticipante(creado);
+  const { data } = await clienteApi.post("/participantes", payload);
+  return normalizarParticipante(data);
 }
 
 export async function actualizarParticipanteApi(participanteId, cambios) {
-  const actualizado = await request(`/participantes/${participanteId}`, {
-    method: "PATCH",
-    body: JSON.stringify(cambios),
-  });
-  return normalizarParticipante(actualizado);
+  const { data } = await clienteApi.patch(
+    `/participantes/${participanteId}`,
+    cambios
+  );
+  return normalizarParticipante(data);
 }
 
 export async function eliminarParticipanteApi(participanteId) {
-  return request(`/participantes/${participanteId}`, {
-    method: "DELETE",
-  });
-}
-
-export async function eliminarEventoApi(eventoId) {
-  const res = await fetch(`${API_BASE_URL}/eventos/${eventoId}`, {
-    method: "DELETE",
-  });
-  if (!res.ok) {
-    throw new Error("No se pudo eliminar el evento en json-bd.");
-  }
-  return true;
+  const { data } = await clienteApi.delete(`/participantes/${participanteId}`);
+  return data ?? null;
 }

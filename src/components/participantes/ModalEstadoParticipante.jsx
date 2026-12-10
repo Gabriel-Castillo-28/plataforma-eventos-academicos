@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ShieldAlert, ShieldCheck, X } from "lucide-react";
 
 export default function ModalEstadoParticipante({
@@ -9,15 +9,19 @@ export default function ModalEstadoParticipante({
 }) {
   const [motivo, setMotivo] = useState("");
   const [error, setError] = useState("");
+  const [claveAnterior, setClaveAnterior] = useState(null);
 
   const estaActivo = participante?.activo !== false;
+  const claveActual =
+    abierto && participante ? `${participante.id}-${estaActivo}` : null;
 
-  useEffect(() => {
+  if (claveActual !== claveAnterior) {
+    setClaveAnterior(claveActual);
     if (abierto && participante) {
       setMotivo(participante.motivoInactivo || "");
       setError("");
     }
-  }, [abierto, participante]);
+  }
 
   if (!abierto || !participante) return null;
 

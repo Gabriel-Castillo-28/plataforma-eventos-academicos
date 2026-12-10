@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { X } from "lucide-react";
 
 export default function ModalEditarParticipante({
@@ -10,14 +10,17 @@ export default function ModalEditarParticipante({
   const [nombreCompleto, setNombreCompleto] = useState("");
   const [codigoOCorreo, setCodigoOCorreo] = useState("");
   const [error, setError] = useState("");
+  const [claveAnterior, setClaveAnterior] = useState(null);
 
-  useEffect(() => {
+  const claveActual = abierto && participante ? participante.id : null;
+  if (claveActual !== claveAnterior) {
+    setClaveAnterior(claveActual);
     if (abierto && participante) {
       setNombreCompleto(participante.nombreCompleto || "");
       setCodigoOCorreo(participante.codigoOCorreo || "");
       setError("");
     }
-  }, [abierto, participante]);
+  }
 
   if (!abierto || !participante) return null;
 

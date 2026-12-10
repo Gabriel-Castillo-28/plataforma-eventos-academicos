@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { X } from "lucide-react";
 
 function crearEstadoInicial() {
@@ -11,13 +11,15 @@ function crearEstadoInicial() {
 export default function ModalCrearParticipante({ abierto, onCerrar, onCrear }) {
   const [form, setForm] = useState(crearEstadoInicial);
   const [error, setError] = useState("");
+  const [abiertoPrevio, setAbiertoPrevio] = useState(false);
 
-  useEffect(() => {
-    if (abierto) {
-      setForm(crearEstadoInicial());
-      setError("");
-    }
-  }, [abierto]);
+  if (abierto && !abiertoPrevio) {
+    setForm(crearEstadoInicial());
+    setError("");
+  }
+  if (abierto !== abiertoPrevio) {
+    setAbiertoPrevio(abierto);
+  }
 
   if (!abierto) return null;
 
