@@ -49,19 +49,19 @@ export default function ModalCrearParticipante({ abierto, onCerrar, onCrear }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4">
       <div
         onClick={onCerrar}
         className="fixed inset-0 bg-ink-navy/50 backdrop-blur-xs"
       />
 
-      <div className="relative z-10 bg-white w-full max-w-lg rounded-3xl p-6 shadow-2xl border border-stone-gray max-h-[90vh] overflow-y-auto space-y-5">
-        <div className="flex items-start justify-between gap-3 border-b border-stone-gray pb-3.5">
-          <div>
+      <div className="relative z-10 bg-white w-full max-w-lg rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-2xl border border-stone-gray max-h-[92dvh] sm:max-h-[90vh] overflow-y-auto overflow-x-hidden space-y-4 sm:space-y-5">
+        <div className="flex items-start justify-between gap-2.5 border-b border-stone-gray pb-3">
+          <div className="min-w-0">
             <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-burgundy/10 text-burgundy">
               Nuevo participante
             </span>
-            <h2 className="text-xl font-bold text-ink-navy mt-1">
+            <h2 className="text-lg sm:text-xl font-bold text-ink-navy mt-1">
               Registrar participante
             </h2>
           </div>
@@ -69,7 +69,7 @@ export default function ModalCrearParticipante({ abierto, onCerrar, onCrear }) {
           <button
             type="button"
             onClick={onCerrar}
-            className="p-1.5 rounded-lg hover:bg-stone-gray/60 text-ink-navy cursor-pointer"
+            className="p-1.5 rounded-lg hover:bg-stone-gray/60 text-ink-navy cursor-pointer shrink-0"
             aria-label="Cerrar modal de nuevo participante"
           >
             <X className="w-4 h-4" />
@@ -82,8 +82,8 @@ export default function ModalCrearParticipante({ abierto, onCerrar, onCrear }) {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-4 text-xs">
-          <div>
+        <form onSubmit={handleSubmit} className="space-y-3.5 sm:space-y-4 text-xs">
+          <div className="min-w-0">
             <label className="block font-bold text-ink-navy mb-1">
               Nombre completo *
             </label>
@@ -92,11 +92,11 @@ export default function ModalCrearParticipante({ abierto, onCerrar, onCrear }) {
               value={form.nombreCompleto}
               onChange={handleChange("nombreCompleto")}
               placeholder="Ej. Camila Mendoza Quispe"
-              className="w-full px-3 py-2 rounded-xl border border-stone-gray focus:outline-none focus:border-ink-navy text-ink-navy"
+              className="w-full min-w-0 px-3 py-2 rounded-xl border border-stone-gray focus:outline-none focus:border-ink-navy text-ink-navy"
             />
           </div>
 
-          <div>
+          <div className="min-w-0">
             <label className="block font-bold text-ink-navy mb-1">
               Código o correo institucional *
             </label>
@@ -105,7 +105,7 @@ export default function ModalCrearParticipante({ abierto, onCerrar, onCrear }) {
               value={form.codigoOCorreo}
               onChange={handleChange("codigoOCorreo")}
               placeholder="Ej. 2024201@u.edu"
-              className="w-full px-3 py-2 rounded-xl border border-stone-gray focus:outline-none focus:border-ink-navy text-ink-navy"
+              className="w-full min-w-0 px-3 py-2 rounded-xl border border-stone-gray focus:outline-none focus:border-ink-navy text-ink-navy"
             />
           </div>
 
@@ -115,17 +115,17 @@ export default function ModalCrearParticipante({ abierto, onCerrar, onCrear }) {
             principal.
           </p>
 
-          <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-stone-gray">
+          <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2 sm:gap-2.5 pt-3 border-t border-stone-gray">
             <button
               type="button"
               onClick={onCerrar}
-              className="px-4 py-2 rounded-xl border border-stone-gray font-semibold text-ink-navy hover:bg-stone-gray/50 cursor-pointer"
+              className="w-full sm:w-auto px-4 py-2 rounded-xl border border-stone-gray font-semibold text-ink-navy hover:bg-stone-gray/50 cursor-pointer"
             >
               Cancelar
             </button>
             <button
               type="submit"
-              className="px-5 py-2 rounded-xl bg-burgundy text-white font-semibold hover:opacity-95 cursor-pointer"
+              className="w-full sm:w-auto px-5 py-2 rounded-xl bg-burgundy text-white font-semibold hover:opacity-95 cursor-pointer"
             >
               Guardar participante
             </button>
