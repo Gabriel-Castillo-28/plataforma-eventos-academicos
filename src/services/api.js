@@ -99,3 +99,13 @@ export async function eliminarParticipanteApi(participanteId) {
     method: "DELETE",
   });
 }
+
+export async function eliminarEventoApi(eventoId) {
+  const res = await fetch(`${API_BASE_URL}/eventos/${eventoId}`, {
+    method: "DELETE",
+  });
+  if (!res.ok) {
+    throw new Error("No se pudo eliminar el evento en json-bd.");
+  }
+  return true;
+}

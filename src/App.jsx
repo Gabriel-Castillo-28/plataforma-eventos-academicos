@@ -25,6 +25,7 @@ import {
   obtenerParticipantes,
   crearEventoApi,
   actualizarEventoApi,
+  eliminarEventoApi,
   crearParticipanteApi,
   actualizarParticipanteApi,
   eliminarParticipanteApi,
@@ -719,15 +720,15 @@ function AppShell() {
   return (
     <div className="min-h-screen bg-stone-gray text-ink-navy">
       {/* Barra superior con menú, barra de búsqueda y notificaciones */}
-      <header className="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-stone-gray px-4 py-3 flex items-center justify-between gap-3">
+      <header className="sticky top-0 z-30 bg-burgundy text-white border-b border-burgundy px-4 py-3 flex items-center justify-between gap-3">
         <button
           type="button"
           onClick={() => setMenuAbierto(true)}
-          className="flex items-center gap-3 px-2.5 py-1.5 rounded-xl hover:bg-stone-gray/60 transition cursor-pointer shrink-0"
+          className="flex items-center gap-3 px-2.5 py-1.5 rounded-xl hover:bg-white/10 transition cursor-pointer shrink-0"
           aria-label="Abrir menú"
         >
-          <Menu className="w-5 h-5 text-ink-navy" />
-          <span className="font-bold text-sm sm:text-base text-ink-navy">
+          <Menu className="w-5 h-5 text-white" />
+          <span className="font-bold text-sm sm:text-base text-white">
             Gestión de Eventos Académicos
           </span>
         </button>
@@ -735,14 +736,14 @@ function AppShell() {
         {/* Derecha: Buscar + Campana de notificaciones */}
         <div className="flex items-center gap-2.5 sm:gap-3">
           <div className="relative w-40 sm:w-64 md:w-96 lg:w-[28rem]">
-            <Search className="w-4 h-4 text-ink-navy/50 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-white/70 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={busqueda}
               onChange={handleBuscarTop}
               placeholder="Buscar"
               aria-label="Buscar eventos"
-              className="w-full pl-10 pr-4 py-2 rounded-xl bg-stone-gray/40 border border-stone-gray text-xs sm:text-sm text-ink-navy placeholder:text-ink-navy/50 focus:outline-none focus:bg-white focus:border-ink-navy transition"
+              className="w-full pl-10 pr-4 py-2 rounded-xl bg-white/15 border border-white/25 text-xs sm:text-sm text-white placeholder:text-white/70 focus:outline-none focus:bg-white/20 focus:border-white transition"
             />
           </div>
 
@@ -751,13 +752,13 @@ function AppShell() {
               type="button"
               onClick={() => setNotifAbierta((prev) => !prev)}
               aria-label="Notificaciones"
-              className="p-2 rounded-xl border border-stone-gray bg-white hover:bg-stone-gray/50 text-ink-navy transition cursor-pointer"
+              className="p-2 rounded-xl border border-white/25 bg-white/10 hover:bg-white/20 text-white transition cursor-pointer"
             >
               <Bell className="w-4 h-4" />
             </button>
 
             {notifAbierta && (
-              <div className="absolute right-0 mt-2 w-72 bg-white rounded-2xl border border-stone-gray shadow-lg p-4 z-40 space-y-2">
+              <div className="absolute right-0 mt-2 w-72 bg-white text-ink-navy rounded-2xl border border-stone-gray shadow-lg p-4 z-40 space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-ink-navy">
                     Notificaciones

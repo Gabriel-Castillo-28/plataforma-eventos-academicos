@@ -4,6 +4,7 @@ import {
   Pencil,
   Power,
   RotateCcw,
+  Trash2,
   CheckCircle2,
   X,
 } from "lucide-react";
@@ -27,6 +28,7 @@ export default function EventosPage({
   onToggleAsistencia,
   onToggleEstadoEvento,
   onEditarEvento,
+  onEliminarEvento,
   onIrAParticipantesEvento,
 }) {
   const [rangoTiempo, setRangoTiempo] = useState(rangoInicial); // "hoy" | "3dias" | "7dias" | "todos"
@@ -34,12 +36,13 @@ export default function EventosPage({
   const [eventoSeleccionado, setEventoSeleccionado] = useState(null);
   const [eventoACambiarEstado, setEventoACambiarEstado] = useState(null);
   const [eventoAEditar, setEventoAEditar] = useState(null);
+  const [eventoAEliminar, setEventoAEliminar] = useState(null);
 
   useEffect(() => {
     setRangoTiempo(rangoInicial);
   }, [rangoInicial]);
 
-    const estadisticasPorEvento = useMemo(() => {
+  const estadisticasPorEvento = useMemo(() => {
     const mapa = {};
     for (const ev of eventos) {
       const inscritosEv = participantes.filter((p) => {
@@ -222,6 +225,8 @@ export default function EventosPage({
               enSala: 0,
               totalInscritos: 0,
             };
+            const puedeEliminar = stats.totalInscritos === 0;
+
             return (
               <div
                 key={ev.id}
@@ -293,6 +298,33 @@ export default function EventosPage({
                       Reactivar
                     </button>
                   )}
+
+                  <button
+                    type="button"
+                    disabled={!puedeEliminar}
+                    onClick={() => {
+                      if (puedeEliminar) {
+                        setEventoAEliminar(ev);
+                      }
+                    }}
+                    title={
+                      puedeEliminar
+                        ? "Eliminar evento"
+                        : `No se puede eliminar: tiene ${stats.totalInscritos} inscrito(s)`
+                    }
+                    aria-label={
+                      puedeEliminar
+                        ? `Eliminar ${ev.titulo}`
+                        : `No se puede eliminar ${ev.titulo}, tiene inscritos`
+                    }
+                    className={`p-2 rounded-lg border transition ${
+                      puedeEliminar
+                        ? "border-burgundy/35 bg-burgundy/10 text-burgundy hover:bg-burgundy hover:text-white cursor-pointer"
+                        : "border-stone-gray bg-stone-gray/30 text-ink-navy/35 cursor-not-allowed"
+                    }`}
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
                 </div>
               </div>
             );
@@ -373,6 +405,79 @@ export default function EventosPage({
                   ? "Sí, desactivar"
                   : "Sí, reactivar"}
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Modal de confirmación para Eliminar evento (solo si no tiene inscritos) */}
+      {eventoAEliminar && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div
+            onClick={() => setEventoAEliminar(null)}
+            className="fixed inset-0 bg-ink-navy/50 backdrop-blur-xs"
+          />
+          <div className="relative z-10 bg-white w-full max-w-md rounded-2xl p-6 shadow-xl space-y-4 border border-stone-gray">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-burgundy/10 text-burgundy">
+                  Eliminar evento
+                </span>
+                <h2 className="text-lg font-bold text-ink-navy mt-1">
+                  ¿Eliminar este evento?
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setEventoAEliminar(null)}
+                className="p-1.5 rounded-lg hover:bg-stone-gray/60 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {(estadisticasPorEvento[eventoAEliminar.id]?.totalInscritos || 0) >
+            0 ? (
+              <p className="text-sm text-burgundy font-medium">
+                Este evento tiene{" "}
+                <strong>
+                  {estadisticasPorEvento[eventoAEliminar.id].totalInscritos}
+                </strong>{" "}
+                participante(s) inscrito(s) y no puede eliminarse mientras
+                tenga inscritos.
+              </p>
+            ) : (
+              <p className="text-sm text-ink-navy/80">
+                Se eliminará permanentemente el evento{" "}
+                <strong className="text-ink-navy">
+                  {eventoAEliminar.titulo}
+                </strong>{" "}
+                (no tiene inscritos).
+              </p>
+            )}
+
+            <div className="flex items-center justify-end gap-2.5 pt-2">
+              <button
+                type="button"
+                onClick={() => setEventoAEliminar(null)}
+                className="px-4 py-2 rounded-xl border border-stone-gray text-xs font-semibold text-ink-navy hover:bg-stone-gray/50 cursor-pointer"
+              >
+                Cancelar
+              </button>
+
+              {(estadisticasPorEvento[eventoAEliminar.id]?.totalInscritos ||
+                0) === 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onEliminarEvento?.(eventoAEliminar.id);
+                    setEventoAEliminar(null);
+                  }}
+                  className="px-4 py-2 rounded-xl bg-burgundy text-xs font-semibold text-white hover:opacity-95 cursor-pointer"
+                >
+                  Sí, eliminar
+                </button>
+              )}
             </div>
           </div>
         </div>

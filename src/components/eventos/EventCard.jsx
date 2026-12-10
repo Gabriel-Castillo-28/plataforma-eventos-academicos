@@ -171,15 +171,19 @@ export default function EventCard({
               }`}
             >
               {estaActivo ? (
-                /* Phosphor Trash (Fill) para desactivar */
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 256 256"
-                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2.8}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                   className="w-4 h-4"
                   aria-hidden="true"
                 >
-                  <path d="M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm8,136a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm48,0a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Z" />
+                  <path d="M12 3v9" />
+                  <path d="M18.36 6.64a9 9 0 1 1-12.73 0" />
                 </svg>
               ) : (
                 /* Phosphor ArrowCounterClockwise (Fill) para reactivar */
