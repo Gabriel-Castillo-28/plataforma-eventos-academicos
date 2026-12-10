@@ -1,0 +1,90 @@
+{
+  "eventos": [
+    {
+      "id": "evt-1",
+      "titulo": "Taller Práctico: React y Tailwind CSS para Frontend",
+      "tituloCorto": "Taller React y Tailwind",
+      "tipo": "Taller",
+      "fecha": "2026-12-09",
+      "horaInicio": "14:30",
+      "horaFin": "18:00",
+      "lugar": "Laboratorio de Cómputo 301",
+      "lugarCorto": "Lab. Cómputo 301",
+      "ponente": "Ing. Carlos Mendoza",
+      "especialidadPonente": "Arquitectura Frontend",
+      "cupoMaximo": 50,
+      "imagen": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&auto=format&fit=crop&q=80",
+      "descripcion": "Construcción de interfaces modulares y responsivas con componentes reutilizables.",
+      "activo": true
+    },
+    {
+      "id": "evt-2",
+      "titulo": "Conferencia: Inteligencia Artificial Aplicada a la Educación Superior",
+      "tituloCorto": "Conferencia IA en Educación",
+      "tipo": "Conferencia",
+      "fecha": "2026-12-11",
+      "horaInicio": "10:00",
+      "horaFin": "12:30",
+      "lugar": "Auditorio Principal - Pabellón A",
+      "lugarCorto": "Auditorio Principal",
+      "ponente": "Dra. Elena Rojas",
+      "especialidadPonente": "Sistemas Inteligentes",
+      "cupoMaximo": 100,
+      "imagen": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&auto=format&fit=crop&q=80",
+      "descripcion": "Casos prácticos y criterios éticos para integrar asistentes y analítica en aulas.",
+      "activo": true
+    },
+    {
+      "id": "evt-3",
+      "titulo": "Seminario de Ciberseguridad y Buenas Prácticas",
+      "tituloCorto": "Seminario Ciberseguridad",
+      "tipo": "Seminario",
+      "fecha": "2026-12-15",
+      "horaInicio": "16:00",
+      "horaFin": "18:30",
+      "lugar": "Aula Magna - Pabellón B",
+      "lugarCorto": "Aula Magna - Pab. B",
+      "ponente": "Mg. Luis Paredes",
+      "especialidadPonente": "Seguridad de la Información",
+      "cupoMaximo": 30,
+      "imagen": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&auto=format&fit=crop&q=80",
+      "descripcion": "Protección de datos, control de accesos y prevención de vulnerabilidades comunes.",
+      "activo": true
+    }
+  ],
+  "participantes": [
+    {
+      "id": "part-1",
+      "nombreCompleto": "Ana Sofía Quispe",
+      "codigoOCorreo": "20231045@u.edu",
+      "eventoId": "evt-1",
+      "eventoIds": ["evt-1"],
+      "asistio": true,
+      "activo": true,
+      "motivoInactivo": "",
+      "ultimaInscripcionAt": 1733760000000
+    },
+    {
+      "id": "part-2",
+      "nombreCompleto": "Mateo Alejandro Flores",
+      "codigoOCorreo": "20231088@u.edu",
+      "eventoId": "evt-1",
+      "eventoIds": ["evt-1"],
+      "asistio": false,
+      "activo": true,
+      "motivoInactivo": "",
+      "ultimaInscripcionAt": 1733760100000
+    },
+    {
+      "id": "part-3",
+      "nombreCompleto": "Valeria Lucía Mamani",
+      "codigoOCorreo": "20231112@u.edu",
+      "eventoId": "evt-2",
+      "eventoIds": ["evt-2"],
+      "asistio": true,
+      "activo": true,
+      "motivoInactivo": "",
+      "ultimaInscripcionAt": 1733760200000
+    }
+  ]
+}
