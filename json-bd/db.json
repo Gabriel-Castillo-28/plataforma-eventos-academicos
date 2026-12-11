@@ -91,6 +91,22 @@
       "activo": true,
       "motivoInactivo": "",
       "ultimaInscripcionAt": 1733760200000
+    },
+    {
+      "id": "NksfmBHV45w",
+      "nombreCompleto": "Gabriel Anselmo Castillo Apaza",
+      "codigoOCorreo": "gab.castillo.2807@gmail.com",
+      "eventoIds": [
+        "evt-1",
+        "evt-2",
+        "evt-3"
+      ],
+      "foto": "",
+      "asistio": false,
+      "eventoId": "evt-1",
+      "activo": true,
+      "motivoInactivo": "",
+      "ultimaInscripcionAt": 1797014553965
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
