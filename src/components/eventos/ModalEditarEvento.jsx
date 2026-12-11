@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { X } from "lucide-react";
+import { sanearTexto, sanearUrl } from "../../utils/seguridad";
 
 const TIPOS_EVENTO = ["Taller", "Conferencia", "Seminario"];
 
@@ -47,10 +48,15 @@ export default function ModalEditarEvento({
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!form.titulo.trim() || !form.tituloCorto.trim()) {
+
+    const tituloSaneado = sanearTexto(form.titulo);
+    const tituloCortoSaneado = sanearTexto(form.tituloCorto);
+
+    if (!tituloSaneado || !tituloCortoSaneado) {
       setError("El título y el título corto son obligatorios.");
       return;
     }
+
     const cupoNum = Number(form.cupoMaximo);
     if (Number.isNaN(cupoNum) || cupoNum < 1) {
       setError("El cupo máximo debe ser al menos 1.");
@@ -61,13 +67,15 @@ export default function ModalEditarEvento({
       ...evento,
       ...form,
       id: evento.id,
-      titulo: form.titulo.trim(),
-      tituloCorto: form.tituloCorto.trim(),
-      lugar: form.lugar.trim(),
-      lugarCorto: form.lugarCorto.trim(),
-      ponente: form.ponente.trim(),
-      especialidadPonente: form.especialidadPonente.trim(),
-      descripcion: form.descripcion.trim(),
+      titulo: tituloSaneado,
+      tituloCorto: tituloCortoSaneado,
+      lugar: sanearTexto(form.lugar),
+      lugarCorto: sanearTexto(form.lugarCorto),
+      ponente: sanearTexto(form.ponente),
+      especialidadPonente: sanearTexto(form.especialidadPonente),
+      avatarPonente: sanearUrl(form.avatarPonente),
+      imagenEvento: sanearUrl(form.imagenEvento),
+      descripcion: sanearTexto(form.descripcion),
       cupoMaximo: cupoNum,
     });
   };

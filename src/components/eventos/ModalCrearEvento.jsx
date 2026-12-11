@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { X } from "lucide-react";
+import { sanearTexto, sanearUrl } from "../../utils/seguridad";
 
 const TIPOS_EVENTO = ["Taller", "Conferencia", "Seminario"];
 const FECHA_DEFECTO = "2026-12-09";
@@ -48,7 +49,12 @@ export default function ModalCrearEvento({ abierto, onCerrar, onCrear }) {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (!form.titulo.trim() || !form.tituloCorto.trim()) {
+    const tituloSaneado = sanearTexto(form.titulo);
+    const tituloCortoSaneado = sanearTexto(form.tituloCorto);
+    const lugarSaneado = sanearTexto(form.lugar);
+    const lugarCortoSaneado = sanearTexto(form.lugarCorto);
+
+    if (!tituloSaneado || !tituloCortoSaneado) {
       setError("El título y el título corto son obligatorios.");
       return;
     }
@@ -67,13 +73,16 @@ export default function ModalCrearEvento({ abierto, onCerrar, onCrear }) {
     onCrear?.({
       ...form,
       id: idGenerado,
-      titulo: form.titulo.trim(),
-      tituloCorto: form.tituloCorto.trim(),
-      lugar: form.lugar.trim() || "Por definir",
-      lugarCorto: form.lugarCorto.trim() || form.lugar.trim() || "Por definir",
-      ponente: form.ponente.trim() || "Por asignar",
-      especialidadPonente: form.especialidadPonente.trim() || "Ponente invitado",
-      descripcion: form.descripcion.trim(),
+      titulo: tituloSaneado,
+      tituloCorto: tituloCortoSaneado,
+      lugar: lugarSaneado || "Por definir",
+      lugarCorto: lugarCortoSaneado || lugarSaneado || "Por definir",
+      ponente: sanearTexto(form.ponente) || "Por asignar",
+      especialidadPonente:
+        sanearTexto(form.especialidadPonente) || "Ponente invitado",
+      avatarPonente: sanearUrl(form.avatarPonente),
+      imagenEvento: sanearUrl(form.imagenEvento),
+      descripcion: sanearTexto(form.descripcion),
       cupoMaximo: cupoNum,
       activo: Boolean(form.activo),
     });

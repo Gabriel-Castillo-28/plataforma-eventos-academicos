@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ShieldAlert, ShieldCheck, X } from "lucide-react";
+import { sanearTexto } from "../../utils/seguridad";
 
 export default function ModalEstadoParticipante({
   abierto,
@@ -28,14 +29,16 @@ export default function ModalEstadoParticipante({
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (estaActivo && !motivo.trim()) {
+    const motivoSaneado = estaActivo ? sanearTexto(motivo) : "";
+
+    if (estaActivo && !motivoSaneado) {
       setError("Debes ingresar el motivo del veto o restricción.");
       return;
     }
 
     onConfirmarEstado?.(participante.id, {
       activo: !estaActivo,
-      motivoInactivo: estaActivo ? motivo.trim() : "",
+      motivoInactivo: motivoSaneado,
     });
   };
 

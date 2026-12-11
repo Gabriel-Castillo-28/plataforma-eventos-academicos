@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { X } from "lucide-react";
+import { esCorreoValido, sanearTexto, sanearUrl } from "../../utils/seguridad";
 
 function crearEstadoInicial() {
   return {
@@ -30,8 +31,16 @@ export default function ModalCrearParticipante({ abierto, onCerrar, onCrear }) {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (!form.nombreCompleto.trim() || !form.codigoOCorreo.trim()) {
+    const nombreSaneado = sanearTexto(form.nombreCompleto);
+    const codigoSaneado = sanearTexto(form.codigoOCorreo);
+
+    if (!nombreSaneado || !codigoSaneado) {
       setError("El nombre completo y el código o correo son obligatorios.");
+      return;
+    }
+
+    if (codigoSaneado.includes("@") && !esCorreoValido(codigoSaneado)) {
+      setError("Ingresa un correo electrónico válido (ej. usuario@dominio.edu).");
       return;
     }
 
@@ -42,10 +51,10 @@ export default function ModalCrearParticipante({ abierto, onCerrar, onCrear }) {
 
     onCrear?.({
       id: idGenerado,
-      nombreCompleto: form.nombreCompleto.trim(),
-      codigoOCorreo: form.codigoOCorreo.trim(),
+      nombreCompleto: nombreSaneado,
+      codigoOCorreo: codigoSaneado,
       eventoIds: [],
-      foto: "",
+      foto: sanearUrl(""),
       asistio: false,
     });
   };
