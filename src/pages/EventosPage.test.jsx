@@ -1,11 +1,17 @@
 // @vitest-environment jsdom
-import { describe, it, expect, vi, afterEach } from "vitest";
+import { describe, it, expect, vi, afterEach, beforeEach } from "vitest";
 import { render, screen, fireEvent, cleanup } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
 import EventosPage from "./EventosPage";
 
+beforeEach(() => {
+  vi.useFakeTimers();
+  vi.setSystemTime(new Date("2026-12-09T12:00:00"));
+});
+
 afterEach(() => {
   cleanup();
+  vi.useRealTimers();
 });
 
 vi.mock("../components/eventos/EventCard", () => ({

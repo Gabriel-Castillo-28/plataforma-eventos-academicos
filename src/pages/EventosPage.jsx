@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import {useMemo, useState } from "react";
 import {
   Users,
   Pencil,
@@ -10,11 +10,11 @@ import {
 } from "lucide-react";
 import EventCard from "../components/eventos/EventCard";
 import ModalEditarEvento from "../components/eventos/ModalEditarEvento";
-
-const HOY_REF = "2026-12-09";
+import { obtenerFechaHoyISO } from "../utils/seguridad";
 
 function diferenciaDias(fechaISO) {
-  const base = new Date(`${HOY_REF}T00:00:00`);
+  const hoyISO = obtenerFechaHoyISO();
+  const base = new Date(`${hoyISO}T00:00:00`);
   const objetivo = new Date(`${fechaISO}T00:00:00`);
   const diffMs = objetivo - base;
   return Math.round(diffMs / (1000 * 60 * 60 * 24));
@@ -31,16 +31,19 @@ export default function EventosPage({
   onEliminarEvento,
   onIrAParticipantesEvento,
 }) {
-  const [rangoTiempo, setRangoTiempo] = useState(rangoInicial); // "hoy" | "3dias" | "7dias" | "todos"
+  const [rangoTiempo, setRangoTiempo] = useState(rangoInicial);
+  const [rangoAnterior, setRangoAnterior] = useState(rangoInicial);
   const [tipoFiltro, setTipoFiltro] = useState("Todos");
+
+  if (rangoInicial !== rangoAnterior) {
+    setRangoAnterior(rangoInicial);
+    setRangoTiempo(rangoInicial);
+  }
+
   const [eventoSeleccionado, setEventoSeleccionado] = useState(null);
   const [eventoACambiarEstado, setEventoACambiarEstado] = useState(null);
   const [eventoAEditar, setEventoAEditar] = useState(null);
   const [eventoAEliminar, setEventoAEliminar] = useState(null);
-
-  useEffect(() => {
-    setRangoTiempo(rangoInicial);
-  }, [rangoInicial]);
 
   const estadisticasPorEvento = useMemo(() => {
     const mapa = {};

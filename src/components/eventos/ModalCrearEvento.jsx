@@ -1,16 +1,15 @@
 import { useState } from "react";
 import { X } from "lucide-react";
-import { sanearTexto, sanearUrl } from "../../utils/seguridad";
+import { obtenerFechaHoyISO, sanearTexto, sanearUrl } from "../../utils/seguridad";
 
 const TIPOS_EVENTO = ["Taller", "Conferencia", "Seminario"];
-const FECHA_DEFECTO = "2026-12-09";
 
 function crearEstadoInicial() {
   return {
     titulo: "",
     tituloCorto: "",
     tipo: "Taller",
-    fecha: FECHA_DEFECTO,
+    fecha: obtenerFechaHoyISO(),
     horaInicio: "09:00",
     horaFin: "11:00",
     lugar: "",
